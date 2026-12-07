@@ -1,4 +1,5 @@
 const productContainer = document.getElementById("product-container");
+const categoryFilter = document.getElementById("filter-products");
 
 const getProducts = async () => {
   try {
@@ -20,7 +21,6 @@ const getProducts = async () => {
   }
 };
 
-
 const createProductcard = (product) => {
   const card = document.createElement("div");
   card.classname = "product-card";
@@ -35,13 +35,28 @@ const createProductcard = (product) => {
 };
 
 const renderProducts = (productsArr) => {
+  productContainer.innerHTML = ""
   productsArr.forEach((product) =>
     productContainer.appendChild(createProductcard(product)),
   );
 };
 
+const updatedProductcards = (products) => {
+  updatedList = products.filter((product) => {
+    if (
+      categoryFilter.value === product.category ||
+      categoryFilter.value === "all"
+    )
+      return true;
+  });
+  renderProducts(updatedList);
+};
+
 (async () => {
   const products = await getProducts();
-  renderProducts(products)
+  renderProducts(products);
+  categoryFilter.addEventListener("change", () => {
+    updatedProductcards(products);
+  });
 })();
 
