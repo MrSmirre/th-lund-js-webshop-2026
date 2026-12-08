@@ -1,5 +1,6 @@
 const productContainer = document.getElementById("product-container");
 const categoryFilter = document.getElementById("filter-products");
+const sortFilter = document.getElementById("sort-products")
 
 const getProducts = async () => {
   try {
@@ -35,7 +36,7 @@ const createProductcard = (product) => {
 };
 
 const renderProducts = (productsArr) => {
-  productContainer.innerHTML = ""
+  productContainer.innerHTML = "";
   productsArr.forEach((product) =>
     productContainer.appendChild(createProductcard(product)),
   );
@@ -49,6 +50,12 @@ const updatedProductcards = (products) => {
     )
       return true;
   });
+  if (sortFilter.value === "low-high") {
+    updatedList.sort((a, b) => a.price - b.price);
+  } else if (sortFilter.value === "high-low") {
+    updatedList.sort((a, b) => b.price - a.price);
+  }
+
   renderProducts(updatedList);
 };
 
@@ -56,6 +63,9 @@ const updatedProductcards = (products) => {
   const products = await getProducts();
   renderProducts(products);
   categoryFilter.addEventListener("change", () => {
+    updatedProductcards(products);
+  });
+  sortFilter.addEventListener("change", () => {
     updatedProductcards(products);
   });
 })();
